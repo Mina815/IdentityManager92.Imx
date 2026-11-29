@@ -20,6 +20,7 @@
               <mat-label>{{ '#LDS#Select Application Account(s)' | translate }}</mat-label>
               <mat-select
                 multiple
+                panelClass="account-definition-select-panel"
                 [value]="selectedAccountUids"
                 (selectionChange)="changeSelectedAccounts($event.value)"
                 [disabled]="isSelectingAccounts || isSaving || isCheckingAccountAvailability"
@@ -126,9 +127,6 @@
           <p class="validation-message" *ngIf="requestForm.hasError('invalidDateRange')">
             {{ '#LDS#The end date must be the same as or later than the start date.' | translate }}
           </p>
-        </section>
-      </form>
-
       <div class="page-actions">
         <button mat-button type="button" (click)="cancel()" [disabled]="isSaving">{{ '#LDS#Cancel' | translate }}</button>
         <button mat-stroked-button color="primary" type="button" (click)="saveDraft()" [disabled]="!isValid">
@@ -138,6 +136,10 @@
           {{ '#LDS#Submit Request' | translate }}
         </button>
       </div>
+        </section>
+      </form>
+
+      
       </main>
 
       <aside>
