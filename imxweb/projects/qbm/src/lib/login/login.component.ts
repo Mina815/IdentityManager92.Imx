@@ -39,6 +39,7 @@ import { ClassloggerService } from '../classlogger/classlogger.service';
 import { ExtDirective } from '../ext/ext.directive';
 import { SystemInfoService } from '../system-info/system-info.service';
 import { HighContrastModeDetector } from '@angular/cdk/a11y';
+import { APPLICATION_NAME } from '../application-name';
 
 @Component({
   selector: 'imx-login',
@@ -50,7 +51,7 @@ export class LoginComponent implements OnInit, OnDestroy {
 
   public title: string;
   public readonly product: { name: string; copyright: string } = {
-    name: Globals.QIM_ProductNameFull,
+    name: APPLICATION_NAME,
     copyright: Globals.QBM_Copyright,
   };
   public loginData: { [id: string]: string } = {};
@@ -160,11 +161,6 @@ export class LoginComponent implements OnInit, OnDestroy {
       // make relative URL absolute if needed
       this.logoUrl = new URL(config.CompanyLogoUrl, this.appConfigService.BaseUrl).href;
     }
-    const name = config.ProductName;
-    if (name) {
-      this.product.name = name;
-    }
-
     this.initCustomAuthFlowView(this.selectedConfigProvider);
     this.splash.close();
   }

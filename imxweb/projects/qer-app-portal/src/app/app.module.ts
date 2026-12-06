@@ -80,8 +80,7 @@ import {
   UserProcessModule,
   SourceDetectiveModule,
   RoleMembershipsModule,
-  TeamResponsibilitiesModule,
-  CustomAccessRequestModule
+  TeamResponsibilitiesModule
 } from 'qer';
 
 import { APP_BASE_HREF } from '@angular/common';
@@ -153,8 +152,7 @@ export function getBaseHref(): string {
     UserProcessModule,    
     SourceDetectiveModule,
     RoleMembershipsModule,
-    TeamResponsibilitiesModule,
-    CustomAccessRequestModule
+    TeamResponsibilitiesModule
   ],
   providers: [
     { provide: 'environment', useValue: environment },

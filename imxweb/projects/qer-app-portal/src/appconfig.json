@@ -1,5 +1,6 @@
 {
   "Title": "Portal",
+  "DoNotShowAppNameWithProduct": true,
   "WebAppIdentifier": "portal",
   "WebAppIndex": "portal",
   "LocalDocPath": {
