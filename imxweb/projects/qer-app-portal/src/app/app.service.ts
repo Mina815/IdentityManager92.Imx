@@ -38,7 +38,8 @@ import {
   AuthenticationService,
   PluginLoaderService,
   SplashService,
-  SystemInfoService
+  SystemInfoService,
+  APPLICATION_NAME
 } from 'qbm';
 import {
   NotificationStreamService
@@ -112,7 +113,7 @@ export class AppService {
     const title = `${name} ${this.config.Config.Title}`;
     this.title.setTitle(title);
 
-    await this.updateSplash(title);
+    await this.updateSplash();
   }
 
   public static init(app: AppService): () => Promise<any> {
@@ -125,13 +126,12 @@ export class AppService {
 
   private showSplash(): void {
     // open splash screen with fix values
-    this.splash.init({ applicationName: 'One Identity Manager Portal' });
+    this.splash.init({ applicationName: APPLICATION_NAME });
   }
 
-  private async updateSplash(title: string): Promise<void> {
-    // update the splash screen and use translated texts and the title from the imxconfig
+  private async updateSplash(): Promise<void> {
     const loadingMsg = await this.translateService.get('#LDS#Loading...').toPromise();
-    this.splash.update({ applicationName: title, message: loadingMsg });
+    this.splash.update({ applicationName: APPLICATION_NAME, message: loadingMsg });
   }
 
 }

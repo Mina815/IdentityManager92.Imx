@@ -29,6 +29,7 @@
  */
 
 export { AboutComponent } from './lib/about/About.component';
+export { APPLICATION_NAME } from './lib/application-name';
 export { AdminComponent } from './lib/admin/admin-component.interface';
 export { AdminRoutes } from './lib/admin/admin-routes';
 export { CacheService } from './lib/cache/cache.service';

@@ -42,6 +42,7 @@ import { ConnectionComponent } from '../connection/connection.component';
 import { TranslateService } from '@ngx-translate/core';
 import { ExtService } from '../ext/ext.service';
 import { IExtension } from '../ext/extension';
+import { APPLICATION_NAME } from '../application-name';
 
 /**
  * Masthead of IMX web applications. It can contain dynamic menus or buttons, emitting menus/menu itmes when selected.
@@ -138,7 +139,7 @@ export class MastHeadComponent implements OnDestroy {
 
   public sessionState: ISessionState;
   public logoUrl: string;
-  public productName: string;
+  public productName = APPLICATION_NAME;
   public extensions: IExtension[] = [];
 
   private readonly subscriptions: Subscription[] = [];
@@ -166,11 +167,6 @@ export class MastHeadComponent implements OnDestroy {
         // make relative URL absolute if needed
         this.logoUrl = new URL(config.CompanyLogoUrl, this.appConfig.BaseUrl).href;
       }
-      const name = config.ProductName;
-      if (name) {
-        this.productName = name;
-      }
-
     });
 
     this.getDynamicExtensions();

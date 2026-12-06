@@ -27,6 +27,7 @@
 
 import { Injectable } from '@angular/core';
 import { EuiSplashScreenConfig, EuiSplashScreenOptions, EuiSplashScreenService } from '@elemental-ui/core';
+import { APPLICATION_NAME } from '../application-name';
 
 @Injectable({
   providedIn: 'root'
@@ -34,7 +35,7 @@ import { EuiSplashScreenConfig, EuiSplashScreenOptions, EuiSplashScreenService }
 export class SplashService {
 
   private defaultOptions: EuiSplashScreenConfig = {
-    applicationName: 'One Identity Manager',
+    applicationName: APPLICATION_NAME,
     icon: 'oi-horizontal',
     showSpinner: true,
     message: 'Loading...'
@@ -54,7 +55,7 @@ export class SplashService {
   }
 
   public async update(options: EuiSplashScreenOptions): Promise<void> {
-    // update the splash screen and use translated texts and the title from the imxconfig
+      // update the splash screen and use translated texts and the title from the imxconfig
     this.splash.updateState(options);
   }
 
