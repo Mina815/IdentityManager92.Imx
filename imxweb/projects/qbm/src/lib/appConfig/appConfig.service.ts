@@ -85,7 +85,8 @@ export class AppConfigService {
   }
 
   private initialize(apiServerUrl: string): void {
-    this.baseUrl = apiServerUrl || (window.location.origin + (this.config.Basepath || ''));
+    const baseUrl = apiServerUrl || (window.location.origin + (this.config.Basepath || ''));
+    this.baseUrl = baseUrl.replace(/\/+$/, '');
 
     // avoid cyclic dependency
     const translation = this.injector.get(TranslateService);

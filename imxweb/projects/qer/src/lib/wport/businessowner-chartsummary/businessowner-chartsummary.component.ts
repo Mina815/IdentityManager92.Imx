@@ -44,7 +44,7 @@ import { IdentitiesService } from '../../identities/identities.service';
   styleUrls: ['./businessowner-chartsummary.component.scss'],
 })
 export class BusinessOwnerChartSummaryComponent implements OnInit {
-  public reports: PortalPersonReports[];
+  public reports: PortalPersonReports[] = [];
   public ownerships: OwnershipInformation[];
   public viewReady = false;
   public allReportsCount: number;
@@ -163,8 +163,7 @@ export class BusinessOwnerChartSummaryComponent implements OnInit {
       this.reports = (
         await this.qerClient.typedClient.PortalPersonReports.Get({
           OnlyDirect: true, // direct reports only
-          PageSize: 10000,
-          isinactive: '0'
+          PageSize: 10000
         })
       ).Data;
     }
