@@ -161,7 +161,9 @@ export class LoginComponent implements OnInit, OnDestroy {
       this.logoUrl = new URL(config.CompanyLogoUrl, this.appConfigService.BaseUrl).href;
     }
     const name = config.ProductName;
-    if (name) {
+    if (this.appConfigService.Config.WebAppIndex === 'portal') {
+      this.product.name = 'Identity And Access Management';
+    } else if (name) {
       this.product.name = name;
     }
 

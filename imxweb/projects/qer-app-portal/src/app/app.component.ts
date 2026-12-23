@@ -175,7 +175,7 @@ export class AppComponent implements OnInit, OnDestroy {
         this.routerStatus = event.type;
         if (this.isLoggedIn && event.url === '/') {
           // show the splash screen, when the user logs out!
-          this.splash.init({ applicationName: 'One Identity Manager Portal' });
+          this.splash.init({ applicationName: 'Identity And Access Management Web Portal' });
         }
       }
 

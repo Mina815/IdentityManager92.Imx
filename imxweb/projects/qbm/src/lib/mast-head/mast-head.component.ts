@@ -164,7 +164,9 @@ export class MastHeadComponent implements OnDestroy {
         this.logoUrl = new URL(config.CompanyLogoUrl, this.appConfig.BaseUrl).href;
       }
       const name = config.ProductName;
-      if (name) {
+      if (this.appConfig.Config.WebAppIndex === 'portal') {
+        this.productName = 'Identity And Access Management';
+      } else if (name) {
         this.productName = name;
       }
 

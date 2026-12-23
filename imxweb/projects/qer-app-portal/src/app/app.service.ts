@@ -28,7 +28,6 @@ import { Injectable } from '@angular/core';
 import { Title } from '@angular/platform-browser';
 import { TranslateService } from '@ngx-translate/core';
 
-import { Globals } from 'imx-qbm-dbts';
 import {
   AppConfigService,
   imx_SessionService,
@@ -106,9 +105,8 @@ export class AppService {
   }
 
   private async setTitle(): Promise<void> {
-    const imxConfig = await this.systemInfoService.getImxConfig();
-    const name = imxConfig.ProductName || Globals.QIM_ProductNameFull;
-    this.config.Config.Title = await this.translateService.get('#LDS#Heading Web Portal').toPromise();
+    const name = 'Identity And Access Management';
+    this.config.Config.Title = 'Web Portal';
     const title = `${name} ${this.config.Config.Title}`;
     this.title.setTitle(title);
 
@@ -125,7 +123,7 @@ export class AppService {
 
   private showSplash(): void {
     // open splash screen with fix values
-    this.splash.init({ applicationName: 'One Identity Manager Portal' });
+    this.splash.init({ applicationName: 'Identity And Access Management Web Portal' });
   }
 
   private async updateSplash(title: string): Promise<void> {

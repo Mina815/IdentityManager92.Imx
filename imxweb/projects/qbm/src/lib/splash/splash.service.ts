@@ -34,7 +34,7 @@ import { EuiSplashScreenConfig, EuiSplashScreenOptions, EuiSplashScreenService }
 export class SplashService {
 
   private defaultOptions: EuiSplashScreenConfig = {
-    applicationName: 'One Identity Manager',
+    applicationName: 'Identity And Access Management',
     icon: 'oi-horizontal',
     showSpinner: true,
     message: 'Loading...'
