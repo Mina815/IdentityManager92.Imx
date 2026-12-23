@@ -25,6 +25,7 @@
  */
 
 import { Injectable } from '@angular/core';
+import { HttpErrorResponse } from '@angular/common/http';
 
 import {
   ExtendedTypedEntityCollection,
@@ -189,7 +190,18 @@ export class ApprovalsService {
   }
 
   public async getExtendedEntity(entityReference: string): Promise<ExtendedEntityWrapper<PortalItshopApproveRequests>> {
-    const collection = await this.apiService.typedClient.PortalItshopApproveRequestsInteractive.Get_byid(entityReference);
+    let collection;
+    try {
+      collection = await this.apiService.typedClient.PortalItshopApproveRequestsInteractive.Get_byid(entityReference);
+    } catch (error) {
+      if (error instanceof HttpErrorResponse && error.status === 404) {
+        return {
+          typedEntity: undefined,
+          parameterCategoryColumns: [],
+        };
+      }
+      throw error;
+    }
 
     const index = 0;
 

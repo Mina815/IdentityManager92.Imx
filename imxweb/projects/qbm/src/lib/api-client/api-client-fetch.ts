@@ -118,6 +118,14 @@ export class ApiClientFetch implements ApiClient {
                 return response.json();
             }
 
+            if (response.status === 404) {
+                throw new HttpErrorResponse({
+                    status: response.status,
+                    statusText: response.statusText,
+                    error: await response.text()
+                });
+            }
+
             if (actualContentType && 'application/json' != getFirstContentType()) {
                 throw new Error(this.append(await this.GetError(), response.statusText));
             }

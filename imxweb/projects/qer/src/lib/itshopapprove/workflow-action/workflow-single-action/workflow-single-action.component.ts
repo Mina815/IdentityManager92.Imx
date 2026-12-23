@@ -122,7 +122,10 @@ export class WorkflowSingleActionComponent implements OnInit {
       const isBusy = this.busyService.beginBusy();
       try {
         const entityWrapper = await this.approvalService.getExtendedEntity(this.request.key);
-        const interactiveColumns = entityWrapper.parameterCategoryColumns.map((item) => item.column);
+        const interactiveColumns =
+          entityWrapper?.parameterCategoryColumns?.length > 0
+            ? entityWrapper.parameterCategoryColumns.map((item) => item.column)
+            : this.request.parameterColumns;
         interactiveColumns.forEach((pCol) =>
           this.requestParameterColumns.push(this.data.approve ? new BaseCdr(pCol) : new BaseReadonlyCdr(pCol))
         );

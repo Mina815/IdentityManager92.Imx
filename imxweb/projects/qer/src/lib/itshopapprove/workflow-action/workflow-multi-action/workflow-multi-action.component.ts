@@ -126,7 +126,10 @@ export class WorkflowMultiActionComponent implements OnInit {
 
     if (item.parameterColumns) {
       const entityWrapper = await this.approvalService.getExtendedEntity(item.key);
-      const interactiveColumns = entityWrapper.parameterCategoryColumns.map((item) => item.column);
+      const interactiveColumns =
+        entityWrapper?.parameterCategoryColumns?.length > 0
+          ? entityWrapper.parameterCategoryColumns.map((item) => item.column)
+          : item.parameterColumns;
       interactiveColumns.forEach((pCol) => bulkItem.properties.push(this.data.approve ? new BaseCdr(pCol) : new BaseReadonlyCdr(pCol)));
     }
 
