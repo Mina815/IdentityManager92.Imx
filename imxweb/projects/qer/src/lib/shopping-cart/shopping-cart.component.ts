@@ -157,6 +157,26 @@ export class ShoppingCartComponent implements OnInit, AfterViewInit {
   }
 
   public async submitShoppingCart(): Promise<void> {
+    const itemsToMove = this.getUnselectedRootItems();
+    let isolated = false;
+
+    try {
+      if (itemsToMove.length > 0) {
+        isolated = true;
+        await this.cartItemService.moveToLater(itemsToMove);
+        await this.getCartItems();
+      }
+
+      await this.submitShoppingCartInternal();
+    } finally {
+      if (isolated) {
+        await this.cartItemService.moveToCart(itemsToMove);
+        await this.getData(true);
+      }
+    }
+  }
+
+  private async submitShoppingCartInternal(): Promise<void> {
 
     this.logger.debug(this, 'Submit shopping cart. Check for TermsOfUse...');
 
@@ -290,6 +310,39 @@ export class ShoppingCartComponent implements OnInit, AfterViewInit {
 
     this.isEmpty = (this.shoppingCart.numberOfItems === 0 &&
       (this.shoppingCartCandidates == null || this.shoppingCartCandidates.length <= 1));
+  }
+
+  private getUnselectedRootItems(): PortalCartitem[] {
+    if (!this.selectedItems?.length) {
+      return [];
+    }
+
+    const selectedRootKeys = new Set<string>();
+    for (const selectedItem of this.selectedItems) {
+      let rootItem = selectedItem;
+      const visited = new Set<string>();
+
+      while (rootItem.UID_ShoppingCartItemParent.value) {
+        const parentKey = rootItem.UID_ShoppingCartItemParent.value;
+        if (visited.has(parentKey)) {
+          break;
+        }
+        visited.add(parentKey);
+
+        const parent = this.shoppingCart.getItem(parentKey);
+        if (!parent) {
+          break;
+        }
+        rootItem = parent;
+      }
+
+      selectedRootKeys.add(rootItem.GetEntity().GetKeys()[0]);
+    }
+
+    return this.shoppingCart.getItems(item =>
+      !item.UID_ShoppingCartItemParent.value &&
+      !selectedRootKeys.has(item.GetEntity().GetKeys()[0])
+    ) || [];
   }
 
   private async checkTermsOfUse(): Promise<boolean> {

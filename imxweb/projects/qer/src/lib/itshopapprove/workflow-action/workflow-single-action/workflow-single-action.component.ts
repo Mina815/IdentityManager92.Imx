@@ -118,7 +118,7 @@ export class WorkflowSingleActionComponent implements OnInit {
       this.columns.push(new BaseCdr(this.request.ValidUntil.Column));
     }
 
-    if (this.request.parameterColumns) {
+    if (this.request.parameterColumns?.length) {
       const isBusy = this.busyService.beginBusy();
       try {
         const entityWrapper = await this.approvalService.getExtendedEntity(this.request.key);

@@ -124,7 +124,7 @@ export class WorkflowMultiActionComponent implements OnInit {
       bulkItem.properties.unshift(step);
     }
 
-    if (item.parameterColumns) {
+    if (item.parameterColumns?.length) {
       const entityWrapper = await this.approvalService.getExtendedEntity(item.key);
       const interactiveColumns =
         entityWrapper?.parameterCategoryColumns?.length > 0
